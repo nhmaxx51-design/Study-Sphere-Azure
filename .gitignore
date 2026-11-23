@@ -13,3 +13,11 @@ node_modules/
 *.pem
 *.pfx
 *.key
+node_modules/
+.env
+.env.*
+!.env.example
+.azure/
+*.pem
+*.pfx
+*.key
