@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #f1f3ff;
+  background: #0a1027;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: clamp(1.1rem, 5vw, 6rem);
+  background:
+    linear-gradient(90deg, #070d25 0%, #070c21eb 36%, #0a10274d 85%),
+    url("/selunara-moon.webp") center right / cover no-repeat;
+}
+
+.install-card {
+  width: min(100%, 36rem);
+  padding: clamp(1.35rem, 4vw, 2.8rem);
+  border: 1px solid #6875ac56;
+  border-radius: 1.5rem;
+  background: #121b39ed;
+  box-shadow: 0 1.6rem 6rem #03071c9e;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  color: #eef1ff;
+  text-decoration: none;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+
+.brand img { border-radius: .69rem; }
+
+h1 {
+  margin: 1.55rem 0 .6rem;
+  font-size: clamp(2.15rem, 7vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -.047em;
+}
+
+.summary { color: #c4cdeb; line-height: 1.65; font-size: 1.07rem; }
+.actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.primary, .secondary {
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  min-height: 2.75rem;
+  padding: .6rem 1rem;
+  border-radius: .75rem;
+}
+.primary { border: 1px solid transparent; background: #d3daff; color: #182149; }
+.primary:disabled { opacity: .65; cursor: default; }
+.secondary { border: 1px solid #8093d06c; color: #e7ebff; }
+:focus-visible { outline: 2px solid #a9c9ff; outline-offset: 4px; }
+.status { color: #c5dbff; line-height: 1.5; }
+.status:empty { display: none; }
+details { margin: 1.6rem 0 0; border-top: 1px solid #7384bf45; padding-top: 1.05rem; }
+summary { color: #d9e2ff; font-weight: 600; cursor: pointer; line-height: 1.5; }
+li { margin-top: .6rem; line-height: 1.55; }
+.footnote { color: #bcc9e6; font-size: .91rem; line-height: 1.6; margin: 1.1rem 0 0; }
+@media (max-width: 540px) {
+  body { background-position: center, 65% center; }
+  .install-card { margin-top: 18vh; }
+}

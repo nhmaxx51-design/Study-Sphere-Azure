@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Study Sphere",
+  "short_name": "Study Sphere",
+  "description": "A learning workspace with courses, assessments, practice labs, and a coding studio.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a1027",
+  "theme_color": "#0a1027",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/selunara-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/selunara-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Coding Studio", "url": "/studio.html", "icons": [{ "src": "/selunara-icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Learning paths", "url": "/#courses", "icons": [{ "src": "/selunara-icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

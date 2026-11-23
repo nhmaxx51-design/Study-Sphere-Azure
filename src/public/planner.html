@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111027">
+  <meta name="description" content="Plan your next lessons and track your study tasks in Study Sphere.">
+  <title>Study Planner · Study Sphere</title>
+  <link rel="icon" href="/selunara-icon-192.png" type="image/png">
+  <link rel="stylesheet" href="/planner.css">
+  <script type="module" src="/planner.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to planner</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/#dashboard">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Study Sphere</span>
+      </a>
+      <nav aria-label="Study Sphere">
+        <a href="/#dashboard">Dashboard</a>
+        <a href="/practice.html">Practice Lab</a>
+        <a href="/planner.html" aria-current="page">Study Planner</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="hero">
+      <div class="hero-content">
+        <h1>Study Planner</h1>
+        <p>Organize your next study session, set due dates, and keep track of what you finish.</p>
+      </div>
+      <div class="hero-image" aria-hidden="true"></div>
+    </header>
+
+    <section class="panel gate" id="gate" aria-live="polite">
+      <p id="gate-message">Loading your study plan…</p>
+      <a class="button primary" id="gate-link" href="/#dashboard" hidden>Go to dashboard</a>
+      <button class="button secondary" type="button" id="retry" hidden>Try again</button>
+    </section>
+
+    <div id="planner" hidden>
+      <div class="workspace">
+        <section class="panel task-panel" aria-labelledby="task-heading">
+          <div class="panel-head">
+            <div>
+              <h2 id="task-heading">Your tasks</h2>
+              <p id="task-count"></p>
+            </div>
+            <div class="filters" role="group" aria-label="Filter study tasks">
+              <button type="button" data-filter="open" aria-pressed="true">To do</button>
+              <button type="button" data-filter="done" aria-pressed="false">Done</button>
+              <button type="button" data-filter="all" aria-pressed="false">All</button>
+            </div>
+          </div>
+          <ul class="tasks" id="tasks"></ul>
+          <div class="empty" id="empty" hidden>
+            <span class="empty-mark" aria-hidden="true"></span>
+            <p id="empty-title"></p>
+            <p id="empty-detail"></p>
+          </div>
+        </section>
+
+        <div class="side">
+          <section class="panel compose" aria-labelledby="add-heading">
+            <h2 id="add-heading">Add a task</h2>
+            <form id="add-task" autocomplete="off">
+              <fieldset id="add-fields">
+                <div class="field">
+                  <label for="title">What will you work on?</label>
+                  <input id="title" name="title" required maxlength="120" placeholder="Review relational database concepts">
+                </div>
+                <div class="field">
+                  <label for="course">Subject <span>Optional</span></label>
+                  <select id="course" name="course">
+                    <option value="">No subject</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="due">Due date <span>Optional</span></label>
+                  <input id="due" name="dueDate" type="date" min="0001-01-01" max="9999-12-31">
+                </div>
+                <button class="button primary" type="submit"><span aria-hidden="true">+</span> Add task</button>
+              </fieldset>
+            </form>
+          </section>
+
+          <section class="panel suggestions" id="suggestions-panel" aria-labelledby="suggestions-heading" hidden>
+            <h2 id="suggestions-heading">Pick up a lesson</h2>
+            <ul id="suggestions"></ul>
+          </section>
+        </div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <dialog id="delete-dialog" aria-labelledby="delete-heading" aria-describedby="delete-copy">
+      <form method="dialog">
+        <h2 id="delete-heading">Delete this task?</h2>
+        <p id="delete-copy"></p>
+        <div class="dialog-actions">
+          <button class="button secondary" type="submit" value="cancel" autofocus>Cancel</button>
+          <button class="button destructive" type="submit" value="delete">Delete task</button>
+        </div>
+      </form>
+    </dialog>
+    <noscript><p>Enable JavaScript to use Study Planner.</p></noscript>
+  </main>
+</body>
+</html>

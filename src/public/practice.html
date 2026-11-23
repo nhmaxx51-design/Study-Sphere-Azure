@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1430">
+  <meta name="description" content="Apply what you learn in Study Sphere with four interactive practice labs.">
+  <title>Practice Lab | Study Sphere</title>
+  <link rel="stylesheet" href="/practice.css">
+  <script type="module" src="/practice.js"></script>
+</head>
+<body>
+  <a class="skip" href="#lab-content">Skip to exercise</a>
+  <div class="lab-shell">
+    <aside class="rail">
+      <a class="brand" href="/#dashboard">
+        <span class="brand-symbol" aria-hidden="true"></span>
+        <span>Study Sphere</span>
+      </a>
+      <nav class="rail-nav" aria-label="Study Sphere">
+        <a href="/#dashboard">Dashboard</a>
+        <a href="/#courses">Courses</a>
+        <a href="/practice.html" aria-current="page">Practice Lab</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topline">
+        <a href="/#courses" class="text-link">Course catalog</a>
+        <p id="account" class="account" aria-live="polite"></p>
+      </div>
+      <header class="hero">
+        <div class="hero-copy">
+          <h1>Practice Lab</h1>
+          <p>Apply the four Study Sphere subjects in guided exercises with feedback.</p>
+        </div>
+        <div class="hero-progress">
+          <label for="lab-progress" id="progress-label">0 of 4 labs completed</label>
+          <progress id="lab-progress" max="4" value="0">0 of 4</progress>
+          <p>Progress is saved in this browser.</p>
+        </div>
+      </header>
+      <div class="lab-workspace">
+        <nav class="lab-menu" aria-label="Choose an exercise" id="lab-menu"></nav>
+        <section aria-labelledby="exercise-title" id="lab-content" class="lab-content" tabindex="-1">
+          <noscript>Enable JavaScript to use the practice exercises.</noscript>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e1c">
+  <meta name="description" content="Study Sphere Coding Studio, a browser-based coding workspace for Study Sphere.">
+  <title>Coding Studio · Study Sphere</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#source">Skip to editor</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/#dashboard" aria-label="Study Sphere home">
+        <span class="moon-mark" aria-hidden="true"></span>
+        <span>Study Sphere</span>
+      </a>
+      <nav aria-label="Study Sphere">
+        <a href="/#dashboard">Dashboard</a>
+        <a href="/practice.html">Practice Lab</a>
+        <a href="/studio.html" aria-current="page">Coding Studio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <header class="hero">
+      <div>
+        <h1>Coding Studio</h1>
+        <p>Run JavaScript, Python and SQLite, or preview HTML and CSS. Your code runs in this browser.</p>
+      </div>
+      <div class="lunar-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="moon"></div>
+        <span class="star star-one"></span>
+        <span class="star star-two"></span>
+        <span class="star star-three"></span>
+      </div>
+    </header>
+
+    <nav class="languages" aria-label="Choose a language">
+      <button type="button" aria-pressed="true" data-language="javascript"><span class="language-icon js" aria-hidden="true">JS</span> JavaScript</button>
+      <button type="button" aria-pressed="false" data-language="python"><span class="language-icon py" aria-hidden="true">Py</span> Python</button>
+      <button type="button" aria-pressed="false" data-language="sql"><span class="language-icon sql" aria-hidden="true">▤</span> SQLite</button>
+      <button type="button" aria-pressed="false" data-language="html"><span class="language-icon html" aria-hidden="true">&lt;/&gt;</span> HTML &amp; CSS</button>
+    </nav>
+
+    <div class="workspace">
+      <section class="panel editor-panel" aria-labelledby="editor-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="editor-title">Editor</h2>
+            <p id="language-detail">JavaScript · Browser worker</p>
+          </div>
+          <div class="primary-actions">
+            <button class="secondary stop" id="stop" type="button" hidden>Stop</button>
+            <button class="run" id="run" type="button"><span class="play" aria-hidden="true"></span> <span id="run-label">Run code</span></button>
+          </div>
+        </div>
+        <div class="filebar">
+          <label id="filename" for="source">main.js</label>
+          <div class="editor-actions">
+            <button type="button" class="flat" id="copy">Copy</button>
+            <button type="button" class="flat" id="download">Download</button>
+            <button type="button" class="flat" id="reset">Reset</button>
+          </div>
+        </div>
+        <div class="editor">
+          <div class="gutter" aria-hidden="true"><pre id="line-numbers">1</pre></div>
+          <textarea id="source" rows="13" wrap="off" maxlength="60000" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editor-hint"></textarea>
+        </div>
+        <div class="editor-footer">
+          <p id="editor-hint">Run with <kbd>Ctrl</kbd> + <kbd>Enter</kbd> · Drafts saved in this browser</p>
+          <div class="example-control">
+            <label for="examples" class="visually-hidden">Choose an example to load</label>
+            <select id="examples"></select>
+            <button type="button" class="flat" id="load-example">Load</button>
+          </div>
+        </div>
+        <details class="stdin">
+          <summary>Program input</summary>
+          <p id="input-hint">Add a line for each call to <code>input()</code>.</p>
+          <label class="visually-hidden" for="stdin">Program input</label>
+          <textarea id="stdin" rows="3" maxlength="12000" spellcheck="false" aria-describedby="input-hint" placeholder="Enter one value per line"></textarea>
+        </details>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="result-title">Output</h2>
+            <p id="result-detail">Program output and errors</p>
+          </div>
+          <p id="status" class="status" data-state="ready" role="status">Ready</p>
+        </div>
+        <div class="result-content" id="result-content">
+          <pre id="output" aria-label="Program output" tabindex="0" hidden></pre>
+          <p class="empty" id="empty">Run your code to see its output here.</p>
+          <div id="sql-results" class="sql-results" hidden></div>
+          <iframe id="preview" title="HTML and CSS preview" sandbox="" referrerpolicy="no-referrer" hidden></iframe>
+        </div>
+        <div class="result-footer">
+          <span id="run-time"></span>
+          <button type="button" id="clear" class="flat" hidden>Clear output</button>
+        </div>
+      </section>
+    </div>
+    <p class="notification" id="notice" role="status"></p>
+    <noscript><p>Enable JavaScript to use Coding Studio.</p></noscript>
+    <footer><a href="/studio-licenses.txt">Open-source licenses</a></footer>
+  </main>
+</body>
+</html>

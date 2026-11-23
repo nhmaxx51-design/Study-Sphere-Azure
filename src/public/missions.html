@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15102c">
+  <meta name="description" content="Make decisions across the four Study Sphere subjects in realistic Learning Missions.">
+  <title>Learning Missions · Study Sphere</title>
+  <link rel="stylesheet" href="/missions.css">
+  <script type="module" src="/missions.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to missions</a>
+  <div class="mission-shell" id="mission-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/#dashboard">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Study Sphere</span>
+        </a>
+        <nav aria-label="Study Sphere">
+          <a href="/#dashboard">Dashboard</a>
+          <a href="/practice.html">Practice Lab</a>
+          <a href="/missions.html" aria-current="page">Learning Missions</a>
+        </nav>
+        <p class="account" id="account" hidden></p>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <header class="hero glass">
+        <div class="hero-copy">
+          <h1>Learning Missions</h1>
+          <p>Make decisions in realistic scenarios that connect cloud data, security, system design, and databases.</p>
+        </div>
+      </header>
+      <section id="view" aria-label="Learning missions" aria-busy="true">
+        <p class="message-panel glass" role="status">Loading missions…</p>
+      </section>
+      <noscript><p class="message-panel glass">Enable JavaScript to use Learning Missions.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>
