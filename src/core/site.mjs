@@ -41,6 +41,28 @@ function assetHeaders(path, asset) {
 }
 
 export function createSite(getAsset) {
+  const assetCache = process.env.VERCEL ? new Map() : null;
+  const assetCacheControl = process.env.VERCEL
+    ? "public, max-age=0, s-maxage=60, stale-while-revalidate=300"
+    : "no-cache";
+  let runnerAssetPromise;
+
+  async function loadAsset(path) {
+    if (!assetCache) return getAsset(path);
+    if (assetCache.has(path)) return assetCache.get(path);
+
+    const pending = getAsset(path);
+    assetCache.set(path, pending);
+    try {
+      const asset = await pending;
+      if (!asset) assetCache.delete(path);
+      return asset;
+    } catch (error) {
+      assetCache.delete(path);
+      throw error;
+    }
+  }
+
   return async (request, db) => {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) return handleApi(request, db);
@@ -49,12 +71,28 @@ export function createSite(getAsset) {
     }
 
     const path = url.pathname === "/" ? "/index.html" : url.pathname;
-    const staticAsset = await getAsset(path);
+    const staticAsset = await loadAsset(path);
     if (!staticAsset) return new Response("Page not found", { status: 404, headers: responseHeaders() });
-    const asset = path === runnerPath ? await isolateRunnerAsset(getAsset, staticAsset) : staticAsset;
+    let asset = staticAsset;
+    if (path === runnerPath) {
+      if (assetCache) {
+        if (!runnerAssetPromise) {
+          runnerAssetPromise = isolateRunnerAsset(loadAsset, staticAsset).catch(error => {
+            runnerAssetPromise = null;
+            throw error;
+          });
+        }
+        asset = await runnerAssetPromise;
+      } else {
+        asset = await isolateRunnerAsset(loadAsset, staticAsset);
+      }
+    }
 
     return new Response(request.method === "HEAD" ? null : asset.body, {
-      headers: assetHeaders(path, asset),
+      headers: {
+        ...assetHeaders(path, asset),
+        "Cache-Control": assetCacheControl,
+      },
     });
   };
 }

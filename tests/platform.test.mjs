@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { handleApi } from "../src/api.mjs";
+import { createSite } from "../src/core/site.mjs";
 import { curriculum } from "../src/content/curriculum.mjs";
 import { extensions } from "../src/content/expansion.mjs";
 import { missions } from "../src/features/mission-catalog.mjs";
@@ -13,6 +14,44 @@ import { sqlite } from "../src/data/sqlite.mjs";
 const origin = "https://study-sphere.test";
 const learner = { email: "learner@studysphere.test", password: "Sphere-Learn-2026" };
 const instructor = { email: "instructor@studysphere.test", password: "Sphere-Teach-2026" };
+
+test("reuses static assets in warm Vercel instances", async t => {
+  const previousVercel = process.env.VERCEL;
+  process.env.VERCEL = "1";
+  t.after(() => {
+    if (previousVercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = previousVercel;
+  });
+
+  const reads = new Map();
+  const assets = new Map([
+    ["/index.html", { body: "<main>Study Sphere</main>", type: "text/html" }],
+    ["/studio-runner.html", { body: '<script src="/studio-runner.js" defer></script>', type: "text/html" }],
+    ["/studio-runner.js", { body: "self.addEventListener('message', () => {});", type: "application/javascript" }],
+  ]);
+  const site = createSite(async path => {
+    reads.set(path, (reads.get(path) || 0) + 1);
+    return assets.get(path) || null;
+  });
+  const request = new Request(origin + "/");
+
+  const first = await site(request, null);
+  const second = await site(request, null);
+
+  assert.equal(first.status, 200);
+  assert.equal(reads.get("/index.html"), 1);
+  assert.equal(first.headers.get("cache-control"), "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
+  assert.equal(second.headers.get("cache-control"), first.headers.get("cache-control"));
+
+  const runnerRequest = new Request(origin + "/studio-runner.html");
+  const runnerFirst = await site(runnerRequest, null);
+  const runnerSecond = await site(runnerRequest, null);
+  const runnerHtml = await runnerFirst.text();
+  assert.match(runnerHtml, /<script>self\.addEventListener/);
+  assert.equal(await runnerSecond.text(), runnerHtml);
+  assert.equal(reads.get("/studio-runner.html"), 1);
+  assert.equal(reads.get("/studio-runner.js"), 1);
+});
 
 function fixture(t, db = sqlite(":memory:")) {
   t.after(() => db.close());

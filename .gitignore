@@ -21,3 +21,5 @@ node_modules/
 *.pem
 *.pfx
 *.key
+.vercel
+.env*
